@@ -1,6 +1,3 @@
-Additions
-=========
-
 .. contents:: **Contents**
 
 
