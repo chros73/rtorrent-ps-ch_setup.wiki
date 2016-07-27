@@ -45,7 +45,7 @@ Features
 -  favouring one group of torrents over the rest of them (`read more <Favoring-Group-Of-Torrents>`_)
 -  hash-checking dropped data in ``incomplete`` dir and putting meta file into one the subdirs of ``.downloading`` dir
 -  limited magnet link support (`read more <Limited-magnet-link-support>`_)
--  regularly updates scrape information for all torrents (read more: `#5 <https://github.com/chros73/rtorrent-ps_setup/issues/5>`_)
+-  regularly updates scrape information for all torrents (`read more <Auto-Scraping>`_)
 -  sending email reports automatically
 -  backup session dir of ``rtorrent``
 -  auto-starting `rtorrent` in ``tmux`` if it's not running (with the help of an init script)
