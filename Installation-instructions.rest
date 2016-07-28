@@ -1,0 +1,35 @@
+Installation instructions
+=========================
+
+.. contents:: **Contents**
+
+
+Requirements
+------------
+
+Hardware
+^^^^^^^^
+
+Fortunately ``rtorrent`` is very lightweight so you don't need any special hardware for it. The minimal suggested config is:
+
+* dual-core CPU, 2-4 GB RAM, large HDD
+
+
+OS
+^^^^^^^^
+
+Although probably all Linux based OS would work, but a Debian based one (Debian/Ubuntu) is suggested with ``bash v4.x`` (some of the shell scripts use features of it). These instructions assume it.
+
+What will not work with the extended-canvas of ``rTorrent-PS-CH`` is an OS without proper ``locale`` support, like OpenWRT.
+
+
+Installation
+------------
+
+Let's see the hard part :) These instructions will work on a freshly installed minimal OS as well.
+
+Core of the setup
+^^^^^^^^
+
+Please refer `Debian Install From Source - The Easy Way <https://github.com/chros73/rtorrent-ps/blob/master/docs/DebianInstallFromSourceTheEasyWay.rst>`_ to get ``rTorrent-PS-CH`` and ``pyrocore`` utilities up and running in ``tmux`` in 30 minutes.
+
