@@ -33,3 +33,83 @@ Core of the setup
 
 Please refer `Debian Install From Source - The Easy Way <https://github.com/chros73/rtorrent-ps/blob/master/docs/DebianInstallFromSourceTheEasyWay.rst>`_ to get ``rTorrent-PS-CH`` and ``pyrocore`` utilities up and running in ``tmux`` in 30 minutes.
 
+This will also take care of the major dependencies.
+
+Getting this project in hand
+^^^^^^^^
+
+This should be used under your normal user account.
+
+.. code-block::
+
+   mkdir -p ~/src/; cd ~/src/
+   git clone https://github.com/chros73/rtorrent-ps_setup.git
+
+
+Additional stuff
+^^^^^^^^
+
+These steps must be performed by the ``root`` user (i.e. in a root shell, or by writing ``sudo`` before the actual command).
+
+If we missed something
+"""""""""
+
+Just in case to be on the safe side. ``ssmtp`` is used for email reporting.
+
+.. code-block::
+
+   apt-get install coreutils dialog sudo ssmtp
+
+Location of HDD
+"""""""""
+
+This setup assumes that a symlink called ``Torrents`` are created in ``/mnt`` directory that actually points to the main ``Torrents`` directory of the mounted HDD in ``/media/chros/wdred``. You can create such a symlink like this:
+
+.. code-block::
+
+   ln -s /media/chros/wdred/Torrents /mnt/Torrents
+
+Samba server
+"""""""""
+
+If you need Samba file sharing server on your local network then you can install it by:
+
+.. code-block::
+
+   apt-get install samba
+
+`Here <https://help.ubuntu.com/lts/serverguide/samba-fileserver.html>`_ are some explained options for the `example config <https://github.com/chros73/rtorrent-ps_setup/blob/master/ubuntu-14.04/etc/samba/smb.conf>`_, along with instructions how to connect to it from `Windows <Windows-8.1#connect-to-samba-share>`_ and `Android <Android-5.0#connect-to-samba-share>`_ devices.
+
+FTP server
+"""""""""
+
+You can install e.g. ``proftpd`` by:
+
+.. code-block::
+
+   apt-get install proftpd openssl
+
+Here are `example configs <https://github.com/chros73/rtorrent-ps_setup/tree/master/ubuntu-14.04/etc/proftpd>`_, along with instructions how to connect to it from `Windows <Windows-8.1#connect-via-ftp>`_ and `Android <Android-5.0#connect-via-ftp>`_ devices.
+
+Here is how to `generate a server certificate <https://www.server-world.info/en/note?os=Ubuntu_14.04&p=ssl>`_ to be able to use ``TLS`` with it.
+
+You also need the modified `init script <https://github.com/chros73/rtorrent-ps_setup/blob/master/ubuntu-14.04/etc/init.d/proftpd>`_ for it to prevent being killed by ``logrotate`` on Ubuntu 14.04 (`read more <https://oitibs.com/fix-proftpd-killed-signal-15/>`_).
+
+Raising open file limit for a user
+"""""""""
+
+In order to be able to raise the default ``1024`` ``open file limit`` for a user, these lines has to be added into their corresponding files:
+
+* `/etc/pam.d/common-session <https://github.com/chros73/rtorrent-ps_setup/blob/master/ubuntu-14.04/etc/pam.d/common-session#L32>`_
+* `/etc/pam.d/common-session-noninteractive <https://github.com/chros73/rtorrent-ps_setup/blob/master/ubuntu-14.04/etc/pam.d/common-session-noninteractive#L31>`_
+* `/etc/security/limits.conf <https://github.com/chros73/rtorrent-ps_setup/blob/master/ubuntu-14.04/etc/security/limits.conf#L56>`_
+
+SSMTP
+"""""""""
+
+To be able to receive email reports to your ``gmail account`` all you need is this `simple config <https://github.com/chros73/rtorrent-ps_setup/blob/master/ubuntu-14.04/etc/ssmtp/ssmtp.conf>`_ file, modify the following directives in it: ``root``, ``AuthUser``, ``AuthPass``.
+
+Other system tweaks
+"""""""""
+
+You can also apply some other system tweaks with the help of `sysctl.conf <https://github.com/chros73/rtorrent-ps_setup/blob/master/ubuntu-14.04/etc/sysctl.conf>`_ file.
