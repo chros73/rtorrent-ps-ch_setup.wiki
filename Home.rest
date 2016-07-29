@@ -23,7 +23,7 @@ This setup runs on a laptop from 2008 with dualcore CPU and 4GB of RAM with Ubun
 
 *"How come that title mentions rTorrent-PS but intro says requires rTorrent-PS-CH ?"* Useful enchancements / fixes has been created along the way, hopefully all will be merged back into ``rTorrent-PS`` one day.
 
-*"Why is it just almost completely automated?"* Well, because you, dear adventurer, have to figure out by yourself how to automate downloading of torrents.
+*"Why is it just almost completely automated?"* Well, because you, dear adventurer, have to figure out by yourself how to automate downloading of torrents, e.g. using `flexget <http://flexget.com>`_ or writing your own script (there's also a `sample download <https://github.com/chros73/rtorrent-ps_setup/blob/master/ubuntu-14.04/home/chros73/bin/sampleDownload.sh>`_ script).
 
 
 Limitation
