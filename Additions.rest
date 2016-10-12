@@ -292,7 +292,7 @@ Usage: ``reportStuck.sh``
 
 reportLowRotatingSpace.sh
 ^^^^^^^^^^^^^^
-Send email report about low rotating space (in rotating and unsafe directory).
+Send email report about low rotating space (in rotating and unsafe directory, including free space).
 
 Usage: ``reportLowRotatingSpace.sh``
 
