@@ -24,7 +24,7 @@ It can include 5 different activities in its regular reports (all of them are co
 
 A possible email report that includes all 3 components looks like this:
 
-* subject: ``U - Making Free space, Duplicated torrents!, Queued 3 torrents``
+* subject: ``U - Making Free space, Bogus torrents!, Duplicated torrents!, Oversized torrents!, Queued 3 torrents``
 
 .. code-block::
 
