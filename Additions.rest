@@ -185,9 +185,9 @@ Displays any valid timestamp value in human readable format or print the value i
 
 Usage: ``hrf_time=$d.creation_date=``, ``hrf_time=$d.custom=tm_last_scrape``
 
-i=
-^^
-Displays the current rate information in the form of ``MainUpRate: 1440 , ThrottleUpRate: 92 , ThrottleLimit: 100``. Depricated, since a more compact and always updated form is represented by ``rtorrent-ps-ch`` in the left part of status bar.
+get_uprate_main=
+^^^^^^^
+Gets current uprate in KB for special group.
 
 pyro.import=rtconfig_filename
 ^^^^^^^^^^^^
