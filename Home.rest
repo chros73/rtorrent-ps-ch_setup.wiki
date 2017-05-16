@@ -17,7 +17,7 @@ It's all about seeding data all the time until we can (unfortunately we have to 
 
 The whole setup is based on an advanced version of `Stefano's idea of download manager <http://www.stabellini.net/rtorrent-howto.txt>`_: it relies on moving data AND meta files all around the place. Please take the time and read more about `Queue Manager <Queue-Manager>`_.
 
-It also includes some really unique ideas, so there's **no need** for ratio groups, stopping/starting torrents (either manually or by a script), deleting anything manually: it runs **every** torrent all the time, `favours one group of torrents over the rest of them <Favoring-Group-Of-Torrents>`_ and if it run out of space it'll try to create more by `deleting old ones <Queue-Manager#disk-free-space-manager>`_. These features alone make this setup so powerful! :)
+It also includes some really unique ideas, so there's **no need** for ratio groups, stopping/starting torrents (either manually or by a script), deleting anything manually: it runs **every** torrent all the time, `favours one group of torrents over 2 other groups of them <Favoring-Group-Of-Torrents>`_ and if it run out of space it'll try to create more by `deleting old ones <Queue-Manager#disk-free-space-manager>`_. These features alone make this setup so powerful! :)
 
 This setup runs on a laptop from 2008 with dualcore CPU and 4GB of RAM with Ubuntu 14.04 (probably all other Debian flavor works fine, I don't know about the rest) and a 4TB HDD hooked up via ESATA with a net connection of 74/20 Mbps. It never stops until it gets power. :)
 
@@ -44,7 +44,7 @@ Features
 
   - it's disabled by default (you have to enable it with ``AUTOROTATETORRENTS=true`` in queue script)
 
--  favouring one group of torrents over the rest of them (`read more <Favoring-Group-Of-Torrents>`_)
+-  favouring one group of torrents over 2 other groups of them (`read more <Favoring-Group-Of-Torrents>`_)
 -  hash-checking dropped data (`read more <Hints-and-possible-issues#hash-checking-existing-data-for-seeding-purposes>`_)
 -  limited magnet link support (`read more <Limited-magnet-link-support>`_)
 -  regularly updates scrape information for all torrents (`read more <Auto-Scraping>`_)
