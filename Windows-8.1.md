@@ -47,7 +47,7 @@ You can experiment with others (see Connect via SSH section).
 
 ### Connect via SSH
 
-Use [KiTTY](http://www.9bis.net/kitty/) version 0.67.x or greater (it's a patched [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/) fork).
+Use [KiTTY](http://www.9bis.net/kitty/) version 0.69.0.2 or greater (it's a patched [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/) fork).
 
 Advantages over `PuTTY`:
 * fully portable
