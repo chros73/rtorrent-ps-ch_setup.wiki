@@ -54,11 +54,17 @@ These steps must be performed by the ``root`` user (i.e. in a root shell, or by 
 If we missed something
 """""""""
 
-Just in case to be on the safe side. ``ssmtp`` is used for email reporting.
+Install more packages we need:
 
 .. code-block::
 
-   apt-get install coreutils dialog sudo ssmtp
+   apt-get install sudo coreutils ssmtp dnsutils iproute2 dialog
+
+* ``sudo`` is used during queue management
+* ``ssmtp`` is used for email reporting
+* ``dig`` (requires ``dnsutils``) is used for getting public IP address
+* ``ip`` (requires ``iproute2``) is used for setting IP address of an interface to bind to
+* ``dialog`` is used for handling magnet links easily
 
 Location of HDD
 """""""""
