@@ -19,7 +19,7 @@ Although sometimes it still can be useful to grab something via magnet links.
 Solution
 --------
 
-* requires ``rTorrent-PS-CH v1.6.0-0.9.7`` or newer (includes a new command ``d.is_meta`` in ``rtorrent``)
+* requires ``rTorrent-PS-CH v1.4.0-0.9.7`` or newer (includes a new command ``d.is_meta`` in ``rtorrent``)
 
 * they can't be used with ``queue`` script (created meta file by ``rtorrent`` is invalid), so there's only manual support for them
 
