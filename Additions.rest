@@ -33,7 +33,7 @@ Key  View              Collapsed  Sorting, filtering properties
  !   ``messages``      *          sorted by ``downloaded time``, group by ``throttle``, ``message``
  t   ``trackers``      *          sorted by ``downloaded time`` desc, group by ``domain``
  :   ``tagged``        *          
- <   ``datasize``      *          sorted by ``data size`` desc
+ <   ``datasize``      *          sorted by ``selected data size`` desc
  >   ``uploadeddata``  *          sorted by ``uploaded data`` desc, ``downloaded time`` desc
  %   ``ratio``         *          sorted by ``ratio`` desc, ``uploaded data`` desc, ``downloaded time`` desc
  @   ``category``      *          sorted by ``category``, ``name``
