@@ -25,7 +25,7 @@ There are sites where seeding data back is pretty hard while it's easy for other
 - `tardyup` group: public downloads if they're not throttled (e.g. by moving into `fullseed` they can be special)
   - it's not important at all to provide the best circumstances for them, but we still want to seed them as long as we can
 
-Applying this to downloading is easy (all we have to set is `d.priority` accordingly and it will take care about everything) but not to seeding.
+Applying this to downloading is easier (we have to set `d.priority` accordingly and it will take care about everything, apart from limiting the available download slots for a group) but not to seeding.
 
 
 ## Theory
@@ -35,10 +35,10 @@ Let's take a look what we need for this:
 - define `throttle.up` group named `tardyup` and set an initial value for it that will contain all the throttled public  torrents
 - torrents that don't belong to either of the throttle groups belong to the special group (using the global throttle)
 - set `d.priority` to low for the `slowup` and `tardyup` throttle groups that will take care of the downloading part
-  - leaving `d.priority` set to normal, so any download can be set to high manually if it's required
-- lower the default `min_peers`, `max_peers` and `max_uploads` values for the above throttle groups (note: these settings aren't saved along the session hence we have to modify them on the fly, if necessary)
+  - leaving `d.priority` set to normal for special group, so any download can be set to high manually if it's required
+- lower the default `min_peers`, `max_peers` and `max_uploads` values for `slowup` and `tardyup` throttle groups (note: these settings aren't saved along the session hence we have to modify them on the fly, if necessary)
 - add config entries to be able to specify limits for each group
-  - adjust the number for each throttle groups in `.rtorrent-config.rc`
+  - adjust the value for each throttle groups in `.rtorrent-config.rc`
 - setup 2 watch directories to automate this assignment between torrents and groups
   - we don't need a 3rd one: public torrents are handled automatically
 - adjust the upload rate of `slowup` and `tardyup` throttle groups on the fly, depending on the current upload rate of the special group and the current global upload rate
@@ -47,8 +47,8 @@ Let's take a look what we need for this:
   - `slowup_leech` and `slowup_seed` for other private downloads
   - `tardyup_leech` and `tardyup_seed` for public downloads
   - add config entries to be able to specify limits for each group
-    - adjust the number for each choke groups in `.rtorrent-config.rc`
-  - use the above naming convention to assign the different choke groups to the proper download with the corresponding throttle group all the time!
+    - adjust the value for each choke groups in `.rtorrent-config.rc`
+  - use the above naming convention to auto-assign the different choke groups to the proper download with the corresponding throttle group all the time!
 
 Since all we want to do is seeding (unfortunately we have to download before it :) ), we can also deal with the common problem of asynchronous connections (e.g. ADSL) where upload speed can be slowed down if download speed is close to maximum bandwidth:
 - adjusts the global download rate dynamically to always leave enough bandwidth to the upload rate of special group
