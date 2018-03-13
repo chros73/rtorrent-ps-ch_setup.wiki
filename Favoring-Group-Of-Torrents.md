@@ -37,8 +37,18 @@ Let's take a look what we need for this:
 - set `d.priority` to low for the `slowup` and `tardyup` throttle groups that will take care of the downloading part
   - leaving `d.priority` set to normal, so any download can be set to high manually if it's required
 - lower the default `min_peers`, `max_peers` and `max_uploads` values for the above throttle groups (note: these settings aren't saved along the session hence we have to modify them on the fly, if necessary)
+- add config entries to be able to specify limits for each group
+  - adjust the number for each throttle groups in `.rtorrent-config.rc`
 - setup 2 watch directories to automate this assignment between torrents and groups
-- adjust the upload rate of `slowup` and `tardyup` throttle groups on the fly, depending on the current upload rate of the special group and the current global upload rate  
+  - we don't need a 3rd one: public torrents are handled automatically
+- adjust the upload rate of `slowup` and `tardyup` throttle groups on the fly, depending on the current upload rate of the special group and the current global upload rate
+- use 6 [choke groups](https://github.com/rakshasa/rtorrent/wiki/Choke-Groups) to limit the number of upload slots per group on the fly:
+  - `default_leech` and `default_seed` for special group
+  - `slowup_leech` and `slowup_seed` for other private downloads
+  - `tardyup_leech` and `tardyup_seed` for public downloads
+  - add config entries to be able to specify limits for each group
+    - adjust the number for each choke groups in `.rtorrent-config.rc`
+  - use the above naming convention to assign the different choke groups to the proper download with the corresponding throttle group all the time!
 
 Since all we want to do is seeding (unfortunately we have to download before it :) ), we can also deal with the common problem of asynchronous connections (e.g. ADSL) where upload speed can be slowed down if download speed is close to maximum bandwidth:
 - adjusts the global download rate dynamically to always leave enough bandwidth to the upload rate of special group
