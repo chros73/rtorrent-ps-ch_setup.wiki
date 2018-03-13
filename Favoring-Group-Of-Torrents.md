@@ -1,4 +1,4 @@
-# Favoring one group of torrents over 2 other groups of them
+# Favoring one group of torrents over 2 other groups
 
 This is one of the most frequently asked questions regarding to the usage of `rTorrent`. It turned out that its realization is pretty simple: let's adjust upload rate dynamically for each group and other attributes of them.
 
@@ -17,9 +17,13 @@ This feature is so powerful that it will change the way you used to work with `r
 
 ## Scenario
 
-There are sites where seeding data back is pretty hard while it's easy for others. So we want to distinguish between 2 groups, a special group and the rest of them:
-- special group: we want to favor this group in any possible way
-- the rest: it's not so important to provide the best circumstances for them, but we still want to seed them as long as we can
+There are sites where seeding data back is pretty hard while it's easy for others, not to mention public torrents that can easily eat all of the upload slots and bandwidth. So we want to distinguish between 3 groups, a special group, the rest of private downloads and public downloads:
+- special group: we want to favor this private group in every possible way
+  - this doesn't need any additional throttle group, it uses the global one
+- `slowup` group: rest of the private downloads
+  - it's not so important to provide the best circumstances for them, but we still want to seed them as long as we can
+- `tardyup` group: public downloads if they're not throttled (e.g. by moving into `fullseed` they can be special)
+  - it's not important at all to provide the best circumstances for them, but we still want to seed them as long as we can
 
 Applying this to downloading is easy (all we have to set is `d.priority` accordingly and it will take care about everything) but not to seeding.
 
@@ -27,7 +31,7 @@ Applying this to downloading is easy (all we have to set is `d.priority` accordi
 ## Theory
 
 Let's take a look what we need for this:
-- define 1 `throttle.up` group named `slowup` and set an inital value for it that will contain all the unimportant torrents (torrents that are assigned to this group)
+- define 1 `throttle.up` group named `slowup` and set an inital value for it that will contain all the unimportant private  torrents (torrents that are assigned to this group)
 - torrents that don't belong to the `slowup` throttle belong to the special group
 - set `d.priority` to low for the `slowup` throttle group that will take care of the downloading part
 - raise the default `min_peers`, `max_peers` and `max_uploads` values for the special group (note: these settings aren't saved along the session hence we have to modify them on the fly, if necessary)
