@@ -31,18 +31,22 @@ Applying this to downloading is easy (all we have to set is `d.priority` accordi
 ## Theory
 
 Let's take a look what we need for this:
-- define 1 `throttle.up` group named `slowup` and set an inital value for it that will contain all the unimportant private  torrents (torrents that are assigned to this group)
-- torrents that don't belong to the `slowup` throttle belong to the special group
-- set `d.priority` to low for the `slowup` throttle group that will take care of the downloading part
-- raise the default `min_peers`, `max_peers` and `max_uploads` values for the special group (note: these settings aren't saved along the session hence we have to modify them on the fly, if necessary)
+- define `throttle.up` group named `slowup` and set an initial value for it that will contain all the unimportant private  torrents (torrents that are assigned to this group)
+- define `throttle.up` group named `tardyup` and set an initial value for it that will contain all the throttled public  torrents
+- torrents that don't belong to either of the throttle groups belong to the special group (using the global throttle)
+- set `d.priority` to low for the `slowup` and `tardyup` throttle groups that will take care of the downloading part
+  - leaving `d.priority` set to normal, so any download can be set to high manually if it's required
+- lower the default `min_peers`, `max_peers` and `max_uploads` values for the above throttle groups (note: these settings aren't saved along the session hence we have to modify them on the fly, if necessary)
 - setup 2 watch directories to automate this assignment between torrents and groups
-- adjust the upload rate of `slowup` throttle on the fly (with the help of an external script) depending on the current upload rate of the special group and the current global upload rate  
+- adjust the upload rate of `slowup` and `tardyup` throttle groups on the fly, depending on the current upload rate of the special group and the current global upload rate  
 
 Since all we want to do is seeding (unfortunately we have to download before it :) ), we can also deal with the common problem of asynchronous connections (e.g. ADSL) where upload speed can be slowed down if download speed is close to maximum bandwidth:
-- adjusts the global download rate dynamically to always leave enough bandwidth to the upload rate of 1st main (special) group
+- adjusts the global download rate dynamically to always leave enough bandwidth to the upload rate of special group
 
 
 ## Realization
+
+**Note**: this feature requires `rTorrent-PS-CH 1.5.0-0.9.7` or newer!
 
 ### Sample config
 
