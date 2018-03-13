@@ -201,8 +201,8 @@ Since we can do basic arithmetic operations in `rTorrent-PS-CH 1.5.0-0.9.7` or n
 
 They can do 3 things:
 - gets new uprate limit for `slowup` or `tardyup` throttle (based upon the configured variables)
-  - specify the top of the cap (`sluplimit`: highest allowable value in KiB, e.g. `1600`) for `slowup` throttle
-  - specify the bottom of the cap (`sldownlimit`: lowest allowable value in KiB, e.g. `100`) for `slowup` throttle
+  - specify the top of the cap (`cfg.slowup.uprate.max`, `cfg.tardyup.uprate.max`: highest allowable value in KiB, e.g. `1600` and `1200`)
+  - specify the bottom of the cap (`cfg.slowup.uprate.min`, `cfg.tardyup.uprate.min`: lowest allowable value in KiB, e.g. `75` and `25`)
 - gets new global downrate limit (based on special group uprate and the configured variables)
   * specify the top of the cap (`gldownlimitmax` in KiB, e.g. `9999`) for global downrate
   * specify the bottom of the cap (`gldownlimitmin` in KiB, e.g. `7500`) for global downrate
