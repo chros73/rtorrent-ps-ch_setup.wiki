@@ -199,16 +199,19 @@ branch=pyro.extended=,"branch=pyro.extended.ch=,\"ui.status.throttle.up.set = sl
 
 Since we can do basic arithmetic operations in `rTorrent-PS-CH 1.5.0-0.9.7` or newer, we don't need the previously used external script file.
 
-They can do 3 things:
-- gets new uprate limit for `slowup` or `tardyup` throttle (based upon the configured variables)
+They do 3 things:
+- gets new uprate limit for `slowup` or `tardyup` throttle in every 20 seconds (based upon the configured variables)
   - specify the top of the cap (`cfg.slowup.uprate.max`, `cfg.tardyup.uprate.max`: highest allowable value in KiB, e.g. `1600` and `1200`)
   - specify the bottom of the cap (`cfg.slowup.uprate.min`, `cfg.tardyup.uprate.min`: lowest allowable value in KiB, e.g. `75` and `25`)
-- gets new global downrate limit (based on special group uprate and the configured variables)
-  * specify the top of the cap (`gldownlimitmax` in KiB, e.g. `9999`) for global downrate
-  * specify the bottom of the cap (`gldownlimitmin` in KiB, e.g. `7500`) for global downrate
-  * specify the global uprate limit (`alluplimit` in KiB, e.g. `1600`) that above this value it should lower global downrate
-  - specify the main (special) uprate limit (`mainuplimit` in KiB, e.g. `1200`) that above this value it should lower global downrate
-- gets new upload slots limit for `slowup_seed` and `tardyup_seed` choke groups (based on their current uprate and the configured variables)
+- gets new global downrate limit (based on special group uprate and the configured variables) in every 1 minute
+  - specify the top of the cap (`cfg.global.downrate.max` in KiB, e.g. `9999`) for global downrate
+  - specify the bottom of the cap (`cfg.global.downrate.min` in KiB, e.g. `8000`) for global downrate
+  - specify the global uprate limit (`cfg.global.upall.threshold` in KiB, e.g. `1600`) that above this value it should lower global downrate
+  - specify uprate limit for special group (`cfg.global.upmain.threshold` in KiB, e.g. `1100`) that above this value it should lower global downrate
+- gets new upload slots limit for `slowup_seed` and `tardyup_seed` choke groups (based on their current uprate and the configured variables) in every 100 seconds
+  - specify the top of the cap (`cfg.slowup.upslots.max`, `cfg.tardyup.upslots.max`: highest allowable value per group, e.g. `125` and `75`)
+
+Also specify the max amount of upload/download slots for both groups during leeching (`cfg.slowup.leechslots.max`, `cfg.slowup.leechslots.max`: highest allowable value per group), they won't change.
 
 You have to edit the variables in `.rtorrent-config.rc` according to your needs, it probably also needs some experimenting which values works best for your needs. These variables can be adjusted on-the-fly while `rTorrent` is running.
 
