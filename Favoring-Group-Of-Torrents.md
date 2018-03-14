@@ -227,9 +227,9 @@ You have to edit the variables in `.rtorrent-config.rc` according to your needs,
 
 #### Getting new uprate limit for slowup or tardyup throttle
 
-It doesn't use a complicated algorithm to always give back a reliable result, `cfg.slowup.uprate.max - mainup`, but it works pretty efficiently:
-- checks the current uprate of throttles and uprate of main (special) group (with the help of the global uprate) then it raises or lowers the throttle limit according to the uprate of the main (special) and the other throttle group
-- you should leave a considerable amount of gap ~`20%` (~`500 KiB`, in this case) between the top of the cap (`cfg.slowup.uprate.max` , e.g. `1600`) and the max global upload rate (upload_rate : the global upload limit , e.g. `2200`) to be able to work efficiently: to leave bandwidth to the main (special) group between checks (within that 20 seconds interval)
+It doesn't use a complicated algorithm to always give back a reliable result, e.g. `cfg.slowup.uprate.max - uprate_main -  throttle.up.rate,tardyup`, but it works pretty efficiently:
+- checks the current uprate of the other throttle group and uprate of main (special) group (with the help of the global uprate) then it raises or lowers the throttle limit according to the uprate of the main (special) and the other throttle group
+- you should leave a considerable amount of gap ~`20%` (~`500 KiB`, in this case) between the top of the cap (`cfg.slowup.uprate.max` , e.g. `1600`) and the max global upload rate (`throttle.global_up.max_rate.set_kb` : the global upload limit , e.g. `2500`) to be able to work efficiently: to leave bandwidth to the main (special) group between checks (within that 20 seconds interval)
 
 #### Getting new global downrate limit
 
