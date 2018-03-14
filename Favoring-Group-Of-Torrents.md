@@ -12,7 +12,7 @@ This feature is so powerful that it will change the way you used to work with `r
   - [Sample config](#sample-config)
   - [Extra methods](#extra-methods)
   - [How it works](#how-it-works)
-    - [Getting new uprate limit for slowup throttle](#getting-new-uprate-limit-for-slowup-throttle)
+    - [Getting new uprate limit for slowup throttle](#getting-new-uprate-limit-for-slowup-or-tardyup-throttle)
     - [Getting new global downrate limit](#getting-new-global-downrate-limit)
     - [Getting number of new upload slots for slowup or tardyup choke groups](#getting-number-of-new-upload-slots-for-slowup-or-tardyup-choke-groups)
 
