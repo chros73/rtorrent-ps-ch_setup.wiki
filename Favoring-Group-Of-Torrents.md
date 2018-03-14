@@ -6,14 +6,14 @@ This feature is so powerful that it will change the way you used to work with `r
 
 **Contents**
 
- * [Scenario](#scenario)
- * [Theory](#theory)
- * [Realization](#realization)
-  * [Sample config](#sample-config)
-  * [Extra methods](#extra-methods)
-  * [How it works](#how-it-works)
-    * [Getting new uprate limit for slowup throttle](#getting-new-uprate-limit-for-slowup-throttle)
-    * [Getting new global downrate limit](#getting-new-global-downrate-limit)
+- [Scenario](#scenario)
+- [Theory](#theory)
+- [Realization](#realization)
+  - [Sample config](#sample-config)
+  - [Extra methods](#extra-methods)
+  - [How it works](#how-it-works)
+    - [Getting new uprate limit for slowup throttle](#getting-new-uprate-limit-for-slowup-throttle)
+    - [Getting new global downrate limit](#getting-new-global-downrate-limit)
 
 ## Scenario
 
@@ -22,7 +22,7 @@ There are sites where seeding data back is pretty hard while it's easy for other
   - this doesn't need any additional throttle group, it uses the global one
 - `slowup` group: rest of the private downloads
   - it's not so important to provide the best circumstances for them, but we still want to seed them as long as we can
-- `tardyup` group: public downloads if they're not throttled (e.g. by moving into `fullseed` they can be special)
+- `tardyup` group: public downloads if they're throttled (e.g. by moving into `fullseed` they can be special)
   - it's not important at all to provide the best circumstances for them, but we still want to seed them as long as we can
 
 Applying this to downloading is easier (we have to set `d.priority` accordingly and it will take care about everything, apart from limiting the available download slots for a group) but not to seeding.
@@ -148,8 +148,8 @@ choke_group.up.max.set   = tardyup_seed,75
 # Watch directories for new torrents (meta files). Also specifying the final directories (data_dir and meta_dir) for them, whether it belongs to special group, whether its data is deletable (in this order) by setting:
 #   - normal priority for the special group ; - low priority and slowup throttle for the 2nd group (rest of the torrents) ; - unsafe_data custom field for those we want to delete their data upon removal
 #   'd.attribs.set' command receives 3 arguments: dirname,specialgroup,unsafe_data
-schedule2 = watch_dir_1,  5,  10, "load.start=(cat,(cfg.dir.meta_downl),rotating/*.torrent), \"d.attribs.set=rotating,1,1\""
-schedule2 = watch_dir_3,  7,  10, "load.start=(cat,(cfg.dir.meta_downl),unsafe/*.torrent),   \"d.attribs.set=unsafe,,1\""
+branch = ((cfg.inotify.use)), ((directory.watch.added, (cat,(cfg.dir.meta_downl),rotating/), load.start,  "d.attribs.set=rotating,1,1"))
+branch = ((cfg.inotify.use)), ((directory.watch.added, (cat,(cfg.dir.meta_downl),unsafe/),   load.start,  "d.attribs.set=unsafe,,1"))
 
 
 ##### begin: Favoring special group of torrents over the rest #####
