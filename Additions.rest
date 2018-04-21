@@ -47,17 +47,21 @@ Extra Keyboard shortcuts in rTorrent
 ====  ========================================
 Key   Functionality
 ====  ========================================
- }    toggle ``unsafe_data`` for a torrent
- #    send manual scrape request for a torrent
- .    toggle tag for a torrent
+ }    toggle ``unsafe_data`` for a download item
+ #    send manual scrape request for a download item
+ .    toggle tag for a download item
  T    clear ``tag`` view
+ ^g   display tags for a download item
  \*   toggle collapsed/expanded display
+ /    toggle visibility of columns on collapsed display
  \|   toggle selectable themes
  =    toggle autoscale network history
 home  Home
 end   End
 pgup  Pageg Up
 pgdn  Page Down
+ F2   display quick help resources
+ ^q   DISABLED (used to exit rtorrent)
 ====  ========================================
 
 
