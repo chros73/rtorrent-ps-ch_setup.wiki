@@ -165,6 +165,10 @@ d.fix_delqueue_flag=
 ^^^^^^^^^^^^^^^^^^
 Fixes ``unsafe_data`` values depending on a symlink in ``.delqueue`` directory exists or not. Useful if symlinks are sometimes created manually or by a script in ``.delqueue`` dir.
 
+d.get_ratio_float=
+^^^^^^^^^^^^^^
+Returns d.ratio as float formatted string.
+
 d.modify_slots_both=
 ^^^^^^^^^^^^^^^^^^
 Modifies the ``peers_min``, ``peers_max``, ``max_uploads`` values of a torrent for both downloading and uploading based on which group (special or not) it belongs to.
@@ -178,6 +182,30 @@ It won't affect the operation of rtorrent, but nice to have these values updated
 d.last_active=
 ^^^^^^^^^^^^^^
 Returns the value of ``last_active`` timestamp custom field of a torrent or current timestamp if it has peers.
+
+d.last_xfer=
+^^^^^^^^^^^^^^
+Returns the value of ``last_xfer`` timestamp custom field of a torrent or current timestamp if it transfer data.
+
+get_elapsed_time=
+^^^^^^^
+Returns elapsed time between 2 timestamps in the form of ``6 years, 5 months, 18 days, 02:40:00``. Year/month info isn't shown if their value is 0.
+
+pyro.print_help=
+^^^^^^^
+Displays quick help resources.
+
+pyro.ui.messages.show=
+^^^^^^^
+Switches current view to ``messages`` and prints the size of the view.
+
+pyro.view.toggle_visible=[view_name]
+^^^^^^^
+Sets view visible.
+
+ui.columns.toggle=
+^^^^^^^
+Toggles visibility of certain columns.
 
 uptime=
 ^^^^^^^
@@ -200,6 +228,10 @@ Imports the specified config file from ``~/.pyroscope/`` directory.
 -  ``rtconfig_filename`` : name of rtorrent config file in ``~/.pyroscope/`` directory, e.g. ``rtorrent-ps.rc``, ``color_scheme256-happy_pastel.rc``
 
 Usage: pyro.import="color_scheme256-happy_pastel.rc"
+
+quit=
+^^^^^^^
+Exits ``rTorrent`` gracefully.
 
 
 Extra Bash functions
