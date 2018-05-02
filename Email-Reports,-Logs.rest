@@ -240,7 +240,7 @@ In addition to email reports ``rTorrent-PS-CH`` can produce log files into ``.lo
 Messages log
 ^^^^^^^^^^^^
 
-Logs various data of download items (event, title, size, uploaded data, ratio, seeders/leechers scrape info, loaded time, disk free space, tracker) during different events (inserted_new, resumed, finished, hash_done, partially_restarted, erased) and startup time, being logrotated.
+Logs various data of download items (``event``, ``title``, ``size``, ``uploaded data``, ``ratio``, ``seeders/leechers`` scrape info, ``loaded time``, ``disk free space``, ``tracker``) during different events and startup time, being logrotated.
 
 .. code-block::
 
