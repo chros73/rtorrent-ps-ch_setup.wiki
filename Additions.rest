@@ -217,7 +217,7 @@ Toggles visibility of certain columns.
 
 uptime=
 ^^^^^^^
-Returns uptime (with the help of ``getUptime.sh`` script) in the form of ``Up: 6 years, 5 months, 18 days, 02:39:57``. Year/month info isn't shown if their value is 0.
+Returns uptime (with the help of ``getElapsedTime.sh`` script) in the form of ``Up: 6 years, 5 months, 18 days, 02:39:57``. Year/month info isn't shown if their value is 0.
 
 hrf_time=timestamp
 ^^^^^^^
@@ -298,11 +298,11 @@ Backup session directory of rtorrent.
 
 Usage: ``doBackup.sh``
 
-getUptime.sh
+getElapsedTime.sh
 ^^^^^^^^^^^^
-Calculates and prints uptime in the form of ``Up: 6 years, 5 months, 18 days, 02:40:00``. Year/month info isn't shown if their value is 0. It's used by ``uptime=`` method in rtorrent.
+Calculates and prints elapsed time between 2 timestamps in the form of ``6 years, 5 months, 18 days, 02:40:00``. Year/month info isn't shown if their value is 0. It's used by ``get_elapsed_time=`` and ``uptime=`` methods in rtorrent.
 
-Usage: ``getUptime.sh <<current_timestamp>> <<startup_timestamp>>``
+Usage: ``getElapsedTime.sh <<current_timestamp>> <<startup_timestamp>>``
 
 queueTorrent.sh
 ^^^^^^^^^^^^^^^
