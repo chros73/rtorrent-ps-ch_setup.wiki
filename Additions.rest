@@ -89,6 +89,10 @@ Determines the sub-directory (category) for meta file of a torrent. It's used wi
 
 -  ``meta_dir`` : name of category, e.g. ``unsafe``, ``rotating``
 
+orig_category
+^^^^^^^^
+Name of category the download was originally assigned to.
+
 tm_downloaded
 ^^^^^^^^^^^^^^
 Timestamp, time the torrent file was downloaded (created locally).
@@ -108,6 +112,10 @@ Timestamp, time of completion of the torrent.
 last_active
 ^^^^^^^^^^^^^^
 Timestamp, last time the torrent had peers.
+
+last_xfer
+^^^^^^^^^^^^^^
+Timestamp, last time the torrent had transfered data.
 
 activations
 ^^^^^^^^^^^^^^
