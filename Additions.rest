@@ -267,6 +267,12 @@ List orphaned torrents.
 
 Usage: ``rtlistOrphans``
 
+rtlistOrphanMetas
+^^^^^^^^^^^^^
+List orphaned torrent (meta) files.
+
+Usage: ``rtlistOrphanMetas``
+
 rtlistPublic
 ^^^^^^^^^^^^^
 List public torrents.
@@ -337,6 +343,12 @@ reportOrphans.sh
 Send email report about any orphaned torrent.
 
 Usage: ``reportOrphans.sh``
+
+reportOrphanMetas.sh
+^^^^^^^^^^^^^^^^
+Send email report about any orphaned meta files.
+
+Usage: ``reportOrphanMetas.sh``
 
 reportPublic.sh
 ^^^^^^^^^^^^^^^^
