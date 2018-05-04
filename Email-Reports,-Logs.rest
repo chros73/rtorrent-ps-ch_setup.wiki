@@ -128,6 +128,22 @@ It can happen that data of a torrent gets abandoned, consuming only disk space b
 
 
 
+Orphaned meta files
+^^^^^^^^^^^^^^
+
+It can happen that meta files of a torrent gets abandoned, not used by ``rTorrent-PS-CH``.
+
+`reportOrphanMetas.sh <Additions#reportorphanmetas-sh>`_ lists orphaned meta files, runs in every 10 day as a reminder, a possible email report with subject ``U - List of Orphaned meta files`` looks like this:
+
+.. code-block::
+
+   Free space before action: 6.6GiB
+   
+   There are orphaned meta files, manual interaction is required.
+      .rtorrent/.completed/rotating/Baen_CD-08-Into_the_Looking_Glass.torrent
+
+
+
 Public torrents
 ^^^^^^^^^^^^^^
 
