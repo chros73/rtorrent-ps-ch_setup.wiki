@@ -144,7 +144,7 @@ Acknowledgement
 *"That's awesome!"* Thanks to the following people, sites:
 
 -  `Rakshasa <https://github.com/rakshasa>`_ for this amazing `client <https://github.com/rakshasa/rtorrent>`_
--  `Pyroscope <https://github.com/pyroscope>`_ for his truly beautiful `rtorrent-ps patches <https://github.com/pyroscope/rtorrent-ps>`_ , `pyrocore utilities <https://github.com/pyroscope/pyrocore>`_ , `wiki of rutorrent <http://community.rutorrent.org/>`_ for useful examples
+-  `Pyroscope <https://github.com/pyroscope>`_ for his truly beautiful `rtorrent-ps patches <https://github.com/pyroscope/rtorrent-ps>`_ , `pyrocore utilities <https://github.com/pyroscope/pyrocore>`_ , `wiki of rutorrent <http://community.rutorrent.org/>`_, rTorrent Handbook <https://rtorrent-docs.readthedocs.io/en/latest/>`_ for useful examples
 -  `archlinux rtorrent wiki <https://wiki.archlinux.org/index.php/RTorrent>`_ for useful examples and the idea of moving data and meta file of torrents
 -  `the lost rtorrent docs <http://web.archive.org/web/20131209053932/http://libtorrent.rakshasa.no/wiki>`_ with the help of `web.archive.org <http://web.archive.org>`_
 -  `Stefano <http://www.stabellini.net/rtorrent-howto.txt>`_ for the original idea of queue manager
