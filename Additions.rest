@@ -149,9 +149,13 @@ Moves a finished, stucked meta file from the downloading directory into its fina
 
 Example usage: ``d.move_meta_to=rotating``, ``d.move_meta_to=fullseed``, ``d.move_meta_to=unsafe``, ``d.move_meta_to=various`` 
 
-d.get_data_full_path=
+d.data_path=
 ^^^^^^^^^^^^^^^^^^
 Gets the full path of data of a torrent (it's a workaround for the possibly empty `d.base_path` attribute).
+
+d.session_file=
+^^^^^^^^^^^^^^^^^^
+Gets the full path of the session file of a torrent.
 
 d.remove_data=
 ^^^^^^^^^^^^^^
@@ -207,9 +211,17 @@ pyro.ui.messages.show=
 ^^^^^^^
 Switches current view to ``messages`` and prints the size of the view.
 
-pyro.view.toggle_visible=[view_name]
+pyro.view.toggle_visible=view_name
 ^^^^^^^
 Sets view visible.
+
+ui.columns.enable=
+^^^^^^^
+Enables the visibility of certain columns.
+
+ui.columns.disable=
+^^^^^^^
+Disables the visibility of certain columns.
 
 ui.columns.toggle=
 ^^^^^^^
@@ -228,6 +240,10 @@ Usage: ``hrf_time=$d.creation_date=``, ``hrf_time=$d.custom=tm_last_scrape``
 get_uprate_main=
 ^^^^^^^
 Gets current uprate in KB for special group.
+
+get_total_rotating_size=
+^^^^^^^
+Gets total size of rotating and unsafe downloads.
 
 pyro.import=rtconfig_filename
 ^^^^^^^^^^^^
