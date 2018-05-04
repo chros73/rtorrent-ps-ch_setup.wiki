@@ -66,6 +66,67 @@ pgdn  Page Down
 
 
 
+Extra Variables in rTorrent config files
+---------------------------------------
+
+The following variables are added in rTorrent config files.
+
+cfg.inotify.use
+^^^^^^^^^^^
+Determines whether to use inotify for loading/removing torrent (meta) files from watch directories.
+
+- values ``[0|1]``, ``1`` means inotify will be used
+
+cfg.external_dnscache.use
+^^^^^^^^^^^
+Determines whether to use external DNS cache instead of the built-in one of CURL.
+
+- values ``[0|1]``, ``1`` means external DNS cache will be used.
+
+cfg.interface.bind
+^^^^^^^^^^^
+Sets an interface with IPv4 address to bind to.
+
+- values ``[eth0|tun0|...]``
+
+cfg.scrape_interval.active, cfg.scrape_interval.idle
+^^^^^^^^^^^
+Sets scrape intervals for active (``580`` ~10 mins) and idle items (``43180`` ~12 hours).
+
+pyro.last_xfer.min_rate
+^^^^^^^^^^^
+Sets the min uprate/downrate threshold for last_xfer custom field in Bytes.
+
+cfg.slowup.d.peers_min, cfg.slowup.d.peers_max, cfg.slowup.d.uploads_max
+^^^^^^^^^^^
+Values used for ``min_peers`` / ``max_peers`` / ``max_uploads`` settings of downloads that belong to non-special groups and those values will be overridden by per torrent settings in Favouring section of main config file.
+
+cfg.slowup.uprate.min, cfg.slowup.uprate.max, cfg.tardyup.uprate.min, cfg.tardyup.uprate.max
+^^^^^^^^^^^
+Values used for getting the upload rate limit for throttle groups in KB.
+
+cfg.slowup.slots.leech.max, cfg.slowup.slots.seed.max, cfg.tardyup.slots.leech.max, cfg.tardyup.slots.seed.max
+^^^^^^^^^^^
+Values used for getting the max number of upload/download slots during leeching and seeding for choke groups.
+
+cfg.global.downrate.min, cfg.global.downrate.max, cfg.global.upall.threshold, cfg.global.upmain.threshold
+^^^^^^^^^^^
+Values used for getting the global download rate limit in KB.
+
+cfg.global.slot.uprate.min
+^^^^^^^^^^^
+Min value of uprate per upload slot (unchoked peers) in KB.
+
+cfg.dir.[main|sub|incomplete|meta_downl|meta_compl|delqueue|session|logs]
+^^^^^^^^^^^
+Directory constants.
+
+cfg.postfix
+^^^^^^^^^^^
+Custom string that can help to use different config files, scripts with different setups based on naming. It can be an empty string as well.
+
+
+
 Extra Attributes in rTorrent config files
 ---------------------------------------
 
