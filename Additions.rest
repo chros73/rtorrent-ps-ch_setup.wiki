@@ -89,7 +89,7 @@ Sets an interface with IPv4 address to bind to.
 
 - values ``[eth0|tun0|...]``
 
-cfg.scrape_interval.active, cfg.scrape_interval.idle
+cfg.scrape_interval.[active|idle]
 ^^^^^^^^^^^
 Sets scrape intervals for active (``580`` ~10 mins) and idle items (``43180`` ~12 hours).
 
@@ -97,19 +97,19 @@ pyro.last_xfer.min_rate
 ^^^^^^^^^^^
 Sets the min uprate/downrate threshold for last_xfer custom field in Bytes.
 
-cfg.slowup.d.peers_min, cfg.slowup.d.peers_max, cfg.slowup.d.uploads_max
+cfg.slowup.d.[peers_min|peers_max|uploads_max]
 ^^^^^^^^^^^
 Values used for ``min_peers`` / ``max_peers`` / ``max_uploads`` settings of downloads that belong to non-special groups and those values will be overridden by per torrent settings in Favouring section of main config file.
 
-cfg.slowup.uprate.min, cfg.slowup.uprate.max, cfg.tardyup.uprate.min, cfg.tardyup.uprate.max
+cfg.[slowup|tardyup].uprate.[min|max]
 ^^^^^^^^^^^
 Values used for getting the upload rate limit for throttle groups in KB.
 
-cfg.slowup.slots.leech.max, cfg.slowup.slots.seed.max, cfg.tardyup.slots.leech.max, cfg.tardyup.slots.seed.max
+cfg.[slowup|tardyup].slots.[leech|seed].max
 ^^^^^^^^^^^
 Values used for getting the max number of upload/download slots during leeching and seeding for choke groups.
 
-cfg.global.downrate.min, cfg.global.downrate.max, cfg.global.upall.threshold, cfg.global.upmain.threshold
+cfg.global.downrate.[min|max], cfg.global.[upall|upmain].threshold
 ^^^^^^^^^^^
 Values used for getting the global download rate limit in KB.
 
