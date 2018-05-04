@@ -125,6 +125,22 @@ cfg.postfix
 ^^^^^^^^^^^
 Custom string that can help to use different config files, scripts with different setups based on naming. It can be an empty string as well.
 
+cfg.theme.[0|1|2]
+^^^^^^^^^^^
+Define selectable color theme configs.
+
+pyro.bin_dir
+^^^^^^^^^^^
+Sets "pyro.bin_dir" to the "bin" directory where the ``pyrocore`` tools are installed. Make sure you end it with a "/". If this is left empty, then the shell's path is searched
+
+pyro.[extended|extended.ch]
+^^^^^^^^^^^
+Determines whether to activate rTorrent-PS / rTorrent-PS-CH features.
+
+pyro.[log_archival|log_retention].days
+^^^^^^^^^^^
+Sets archival and retention delay in days for log rotation if it's enabled.
+
 
 
 Extra Attributes in rTorrent config files
