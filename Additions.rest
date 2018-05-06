@@ -7,6 +7,8 @@ Additions
 Standard Views in rTorrent
 --------------------------
 
+This is how `standard views in rTorrent <https://github.com/rakshasa/rtorrent/wiki/User-Guide#main-view-keys>`_ are set up.
+
 ===  ==============  =======  =========  =============================
 Key  View            Updated  Collapsed  Sorting, filtering properties
 ===  ==============  =======  =========  =============================
@@ -26,6 +28,8 @@ Key  View            Updated  Collapsed  Sorting, filtering properties
 Extra Views in rTorrent
 -----------------------
 
+There are extra views defined along with the `standard views in rTorrent <https://github.com/rakshasa/rtorrent/wiki/User-Guide#main-view-keys>`_.
+
 ===  ================  =========  =============================
 Key  View              Collapsed  Sorting, filtering properties
 ===  ================  =========  =============================
@@ -44,9 +48,14 @@ Key  View              Collapsed  Sorting, filtering properties
 Extra Keyboard shortcuts in rTorrent
 ------------------------------------
 
+There are extra keyboard shortcuts defined along with the `original ones in rTorrent <https://github.com/rakshasa/rtorrent/wiki/User-Guide#navigating>`_.
+
 ====  ========================================
 Key   Functionality
 ====  ========================================
+ F    subfilter the current view based on the name of downloads by entering a regexp (capital ``f``) (defined in ``rTorrent-PS-CH``)
+↑, ↓  prev, next in input history (at any input prompt, e.g. at ``^x``) (defined in ``rTorrent-PS-CH``)
+ESC   exit from any input prompt (e.g. at ``^x``) (defined in ``rTorrent-PS-CH``)
  }    toggle ``unsafe_data`` for a download item
  #    send manual scrape request for a download item
  .    toggle tag for a download item
