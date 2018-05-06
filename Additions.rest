@@ -45,6 +45,20 @@ Key  View              Collapsed  Sorting, filtering properties
 ===  ================  =========  =============================
 
 
+Extra Columns on Extended Canvas
+--------------------------------
+
+The following extra columns are modified / added on the fully customizable `extended canvas <https://github.com/chros73/rtorrent-ps-ch/blob/master/docs/Manual.rst#built-in-columns-in-the-collapsed-display>`_, since in ``rTorrent-PS-CH v1.7.0-0.9.7`` all the columns are configurable (can be disabled, overridden or new ones added on-the-fly) except for "Name" and "Tracker Domain" columns.
+
+==============  ====================================  ===========
+ Column          Key                                  Description
+==============  ====================================  ===========
+ ⊘              "200:1:⊘"                             Throttle (none = global, ∞ = NULL, ⊼ = slowup, ⊻ = tardyup throttle)
+ ◎              "230:1:◎"                             Unsafe-data (none = safe data, ⊘ = unsafe data, ⊗ = unsafe data with delqueue)
+ ⊕              "250:1:⊕"                             Data directory (none = base path entry is missing, otherwise the first letter of the name of data directory)
+==============  ====================================  ===========
+
+
 Extra Keyboard shortcuts in rTorrent
 ------------------------------------
 
