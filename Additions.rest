@@ -67,6 +67,7 @@ There are extra keyboard shortcuts defined along with the `original ones in rTor
 ====  ========================================
 Key   Functionality
 ====  ========================================
+ \*   toggle collapsed/expanded display (defined in ``rTorrent-PS-CH``)
  F    subfilter the current view based on the name of downloads by entering a regexp (capital ``f``) (defined in ``rTorrent-PS-CH``)
 ↑, ↓  prev, next in input history (at any input prompt, e.g. at ``^x``) (defined in ``rTorrent-PS-CH``)
 ESC   exit from any input prompt (e.g. at ``^x``) (defined in ``rTorrent-PS-CH``)
@@ -75,7 +76,6 @@ ESC   exit from any input prompt (e.g. at ``^x``) (defined in ``rTorrent-PS-CH``
  .    toggle tag for a download item
  T    clear ``tag`` view
  ^g   display tags for a download item
- \*   toggle collapsed/expanded display
  /    toggle visibility of columns on collapsed display
  \|   toggle selectable themes
  =    toggle autoscale network history
