@@ -61,5 +61,5 @@ schedule2 = last_scrape_t, 300, 300, "d.multicall2=default,\"branch=\\\"or={d.up
 ### Recommendation
 
 It's strongly advised to apply the following to your setup:
-- [reduce DNS timeout](https://github.com/rakshasa/rtorrent/wiki/Performance-Tuning#dns-timeout)
+- [reduce DNS timeout](https://github.com/rakshasa/rtorrent/wiki/Performance-Tuning#disable-built-in-dns-cache)
 - [name resolving enhancements](https://github.com/rakshasa/rtorrent/wiki/Performance-Tuning#name-resolving-enhancements)
