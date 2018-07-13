@@ -36,7 +36,7 @@ As it turned out Windows has a feature called font linking to be able to set a f
 
 I suggest to try out 2 fonts at first, `DejaVu Sans Condensed` will be our main font and `Everson Mono` as a fallback:
 
-* `DejaVu Sans Condensed` from http://dejavu-fonts.org/wiki/Download
+* `DejaVu Sans Condensed` from https://dejavu-fonts.github.io/
 * `Everson Mono` from http://www.evertype.com/emono/
 
 Install those fonts on Windows, then run the supplied registry patch: [fontlinking-dejavusanscondensed-eversonmono.reg](https://github.com/chros73/rtorrent-ps-ch_setup/blob/master/windows-8.1/fontlinking-dejavusanscondensed-eversonmono.reg)
