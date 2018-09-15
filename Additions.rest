@@ -42,6 +42,7 @@ Key  View              Collapsed  Sorting, filtering properties
  %   ``ratio``         *          sorted by ``ratio`` desc, ``uploaded data`` desc, ``downloaded time`` desc
  @   ``category``      *          sorted by ``category``, ``name``
  ?   ``deletable``     *          sorted by ``downloaded time``, group by ``unsafe_data`` desc, ``throttle`` desc, only deletable torrents are shown
+ ¬   ``last_xfer``     *          sorted by ``last xfer`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc
 ===  ================  =========  =============================
 
 
