@@ -17,11 +17,11 @@ Key  View            Updated  Collapsed  Sorting, filtering properties
  3   ``started``     20 sec   *          sorted by ``last active`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc
  4   ``stopped``              *          sorted by ``loaded time`` desc, group by ``complete``, ``throttle``
  5   ``complete``             *          sorted by ``completed/loaded/downloaded time`` desc
- 6   ``incomplete``           *          sorted by ``download and upload speed`` desc, group by ``open`` desc, ``throttle``
+ 6   ``incomplete``           *          sorted by ``download and upload speed`` desc, group by ``open`` desc, ``throttle``, ``last xfer time`` desc
  7   ``hashing``                         sorted by ``loaded time``, group by ``throttle``
- 8   ``seeding``     20 sec   *          sorted by ``upload speed`` desc, group by ``throttle``, only torrents with peers are shown
- 9   ``leeching``    20 sec              sorted by ``download and upload speed`` desc, group by ``throttle``, only torrents with peers are shown
- 0   ``active``      20 sec   *          sorted by ``download and upload speed`` desc, group by ``open`` desc, ``throttle``, ``complete`` desc, only active or incomplete torrents are shown
+ 8   ``seeding``     20 sec   *          sorted by ``upload speed`` desc, group by ``throttle``, ``last xfer time`` desc, only torrents with peers are shown
+ 9   ``leeching``    20 sec              sorted by ``download and upload speed`` desc, group by ``throttle``, ``last xfer time`` desc, only torrents with peers are shown
+ 0   ``active``      20 sec   *          sorted by ``download and upload speed`` desc, group by ``open`` desc, ``throttle``, ``complete`` desc, ``last xfer time`` desc, only active or incomplete torrents are shown
 ===  ==============  =======  =========  =============================
 
 
@@ -42,7 +42,7 @@ Key  View              Collapsed  Sorting, filtering properties
  %   ``ratio``         *          sorted by ``ratio`` desc, ``uploaded data`` desc, ``completed/loaded/downloaded time``  desc
  @   ``category``      *          sorted by ``category``, ``name``
  ?   ``deletable``     *          sorted by ``loaded time`` desc, group by ``unsafe_data`` desc, ``throttle`` desc, only deletable torrents are shown
- ¬   ``last_xfer``     *          sorted by ``last xfer`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc
+ ¬   ``last_xfer``     *          sorted by , ``last xfer time`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc
 ===  ================  =========  =============================
 
 
