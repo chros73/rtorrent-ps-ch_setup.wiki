@@ -168,6 +168,9 @@ pyro.[log_archival|log_retention].days
 ^^^^^^^^^^^
 Sets archival and retention delay in days for log rotation if it's enabled.
 
+[system.]startup_time=
+^^^^^^^
+A constant value that holds the ``system.time`` when the client was started.
 
 
 Extra Attributes in rTorrent config files
@@ -285,6 +288,10 @@ d.get_ratio_float=
 ^^^^^^^^^^^^^^
 Returns d.ratio as float formatted string.
 
+d.get_progress_num=
+^^^^^^^^^^^^^^^^^^
+Returns progress in numeric format.
+
 d.modify_slots_both=
 ^^^^^^^^^^^^^^^^^^
 Modifies the ``peers_min``, ``peers_max``, ``max_uploads`` values of a torrent for both downloading and uploading based on which group (special or not) it belongs to.
@@ -295,17 +302,21 @@ Sends scrape request for a torrent, sets its ``tm_last_scrape`` timestamp custom
 
 It won't affect the operation of rtorrent, but nice to have these values updated. This info is only updated when rtorrent starts or a torrent is added by default. Although this setup regularly updates scrape information for all torrents (even stopped ones), sometimes this command can be useful.
 
-d.last_active=
+d.timestamp.downloaded=
 ^^^^^^^^^^^^^^
-Returns the value of ``last_active`` timestamp custom field of a torrent or current timestamp if it has peers.
+The modification time of the ``d.tied_to_file`` or else ``system.time``. This is set once when an item is newly added to the download list, so a later ``d.delete_tied`` does not change it.
 
-d.last_xfer=
+d.timestamp.last_active=
 ^^^^^^^^^^^^^^
-Returns the value of ``last_xfer`` timestamp custom field of a torrent or current timestamp if it transfer data.
+Last time any peer was connected. This is checked at least once per minute, but very short connections might not be recorded. Redefine the ``pyro_update_last_active`` schedule if you want the check to run at a different frequency.
 
-get_elapsed_time=
-^^^^^^^
-Returns elapsed time between 2 timestamps in the form of ``6 years, 5 months, 18 days, 02:40:00``. Year/month info isn't shown if their value is 0.
+d.timestamp.last_xfer=
+^^^^^^^^^^^^^^
+Last time any data was transferred for this item. ``pyro.last_xfer.min_rate`` sets the threshold in bytes below which activity is not counted, and defaults to ``5000``. Do not set this too low, since there is always some accounting traffic on an item, when peers connect and then are not interested in transferring actual data. Checking is done several times per minute, but very short transfer bursts might not be recorded. Redefine the ``pyro_update_last_xfer`` schedule if you want the check to run at a different frequency.
+
+d.last_xfer.is_active=
+^^^^^^^^^^^^^^
+Checks that threshold against both current upstream and downstream traffic.
 
 pyro.print_help=
 ^^^^^^^
@@ -318,18 +329,6 @@ Switches current view to ``messages`` and prints the size of the view.
 pyro.view.toggle_visible=view_name
 ^^^^^^^
 Sets view visible.
-
-ui.columns.enable=
-^^^^^^^
-Enables the visibility of certain columns.
-
-ui.columns.disable=
-^^^^^^^
-Disables the visibility of certain columns.
-
-ui.columns.toggle=
-^^^^^^^
-Toggles visibility of certain columns.
 
 uptime=
 ^^^^^^^
@@ -348,6 +347,10 @@ Gets current uprate in KB for special group.
 get_total_rotating_size=
 ^^^^^^^
 Gets total size of rotating and unsafe downloads.
+
+os.path.mtime=/path/to/file[,cmd]
+^^^^^^^^^^^^
+Gets mtime of a path or return 2nd argument when path does not exist.
 
 pyro.import=rtconfig_filename
 ^^^^^^^^^^^^
@@ -423,12 +426,6 @@ doBackup.sh
 Backup session directory of rtorrent.
 
 Usage: ``doBackup.sh``
-
-getElapsedTime.sh
-^^^^^^^^^^^^
-Calculates and prints elapsed time between 2 timestamps in the form of ``6 years, 5 months, 18 days, 02:40:00``. Year/month info isn't shown if their value is 0. It's used by ``get_elapsed_time=`` and ``uptime=`` methods in rtorrent.
-
-Usage: ``getElapsedTime.sh <<current_timestamp>> <<startup_timestamp>>``
 
 queueTorrent.sh
 ^^^^^^^^^^^^^^^
