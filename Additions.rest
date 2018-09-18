@@ -13,12 +13,12 @@ This is how `standard views in rTorrent <https://github.com/rakshasa/rtorrent/wi
 Key  View            Updated  Collapsed  Sorting, filtering properties
 ===  ==============  =======  =========  =============================
  1   ``main``        20 sec   *          sorted by ``downloaded time`` desc
- 2   ``name``        20 sec   *          sorted by ``name``
+ 2   ``name``        20 sec   *          sorted by ``name``, ``throttle``, ``tracker alias``
  3   ``started``     20 sec   *          sorted by ``last active`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc
- 4   ``stopped``              *          sorted by ``downloaded time`` desc, group by ``complete``, ``throttle``
- 5   ``complete``             *          sorted by ``completed time`` desc
+ 4   ``stopped``              *          sorted by ``loaded time`` desc, group by ``complete``, ``throttle``
+ 5   ``complete``             *          sorted by ``completed/loaded/downloaded time`` desc
  6   ``incomplete``           *          sorted by ``download and upload speed`` desc, group by ``open`` desc, ``throttle``
- 7   ``hashing``                         sorted by ``loaded time`` desc, group by ``throttle``
+ 7   ``hashing``                         sorted by ``loaded time``, group by ``throttle``
  8   ``seeding``     20 sec   *          sorted by ``upload speed`` desc, group by ``throttle``, only torrents with peers are shown
  9   ``leeching``    20 sec              sorted by ``download and upload speed`` desc, group by ``throttle``, only torrents with peers are shown
  0   ``active``      20 sec   *          sorted by ``download and upload speed`` desc, group by ``open`` desc, ``throttle``, ``complete`` desc, only active or incomplete torrents are shown
@@ -34,14 +34,14 @@ There are extra views defined along with the `standard views in rTorrent <https:
 Key  View              Collapsed  Sorting, filtering properties
 ===  ================  =========  =============================
  ^   ``rtcontrol``     *          
- !   ``messages``      *          sorted by ``downloaded time``, group by ``throttle``, ``message``
- t   ``trackers``      *          sorted by ``downloaded time`` desc, group by ``domain``
+ !   ``messages``      *          sorted by ``completed/loaded/downloaded time`` desc, group by ``throttle``, ``message`` desc
+ t   ``trackers``      *          sorted by ``last scrape time`` desc, group by ``tracker alias``
  :   ``tagged``        *          
- <   ``datasize``      *          sorted by ``selected data size`` desc
- >   ``uploadeddata``  *          sorted by ``uploaded data`` desc, ``downloaded time`` desc
- %   ``ratio``         *          sorted by ``ratio`` desc, ``uploaded data`` desc, ``downloaded time`` desc
+ <   ``datasize``      *          sorted by ``selected data size`` desc, ``completed/loaded/downloaded time`` desc
+ >   ``uploadeddata``  *          sorted by ``uploaded data`` desc, ``completed/loaded/downloaded time``  desc
+ %   ``ratio``         *          sorted by ``ratio`` desc, ``uploaded data`` desc, ``completed/loaded/downloaded time``  desc
  @   ``category``      *          sorted by ``category``, ``name``
- ?   ``deletable``     *          sorted by ``downloaded time``, group by ``unsafe_data`` desc, ``throttle`` desc, only deletable torrents are shown
+ ?   ``deletable``     *          sorted by ``loaded time`` desc, group by ``unsafe_data`` desc, ``throttle`` desc, only deletable torrents are shown
  ¬   ``last_xfer``     *          sorted by ``last xfer`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc
 ===  ================  =========  =============================
 
