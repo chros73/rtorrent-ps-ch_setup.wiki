@@ -80,7 +80,7 @@ ESC   exit from any input prompt (e.g. at ``^x``) (defined in ``rTorrent-PS-CH``
  .    toggle tag for a download item
  T    clear ``tag`` view
  ^g   display tags for a download item
- /    toggle visibility of columns on collapsed display
+ _    toggle visibility of specified columns on collapsed display
  \|   toggle selectable themes
  =    toggle autoscale network history
 home  Home
