@@ -81,4 +81,4 @@ The following settings are suggested for the session:
 Alternatively you can copy the supplied [KiTTY directory](https://github.com/chros73/rtorrent-ps-ch_setup/tree/master/windows-8.1/KiTTY) that has almost all of these settings and it will create a session profile called `rtorrent-ps`.
 
 This is how the final result look like, using solarized-blue theme:
-![Extended Canvas Screenshot](https://raw.githubusercontent.com/chros73/rtorrent-ps-ch/master/docs/_static/img/rTorrent-PS-CH-0.9.6-solarized-blue-kitty-s.png)
+![Extended Canvas Screenshot](https://raw.githubusercontent.com/chros73/rtorrent-ps-ch/master/docs/_static/img/rTorrent-PS-CH-solarized-blue-kitty-s.png)
