@@ -14,7 +14,7 @@ Key  View            Updated  Collapsed  Sorting, filtering properties
 ===  ==============  =======  =========  =============================
  1   ``main``        20 sec   *          sorted by ``downloaded time`` desc
  2   ``name``        20 sec   *          sorted by ``name``, ``throttle``, ``tracker alias``
- 3   ``started``     20 sec   *          sorted by ``last active`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc
+ 3   ``started``     20 sec   *          sorted by ``last active time`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc, ``last xfer time`` desc
  4   ``stopped``              *          sorted by ``loaded time`` desc, group by ``complete``, ``throttle``
  5   ``complete``             *          sorted by ``completed/loaded/downloaded time`` desc
  6   ``incomplete``           *          sorted by ``download and upload speed`` desc, group by ``open`` desc, ``throttle``, ``last xfer time`` desc
@@ -42,22 +42,38 @@ Key  View              Collapsed  Sorting, filtering properties
  %   ``ratio``         *          sorted by ``ratio`` desc, ``uploaded data`` desc, ``completed/loaded/downloaded time``  desc
  @   ``category``      *          sorted by ``category``, ``name``
  ?   ``deletable``     *          sorted by ``loaded time`` desc, group by ``unsafe_data`` desc, ``throttle`` desc, only deletable torrents are shown
- ¬   ``last_xfer``     *          sorted by , ``last xfer time`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc
+ ¬   ``last_xfer``     *          sorted by , ``last xfer time`` desc, group by ``complete``, ``throttle``, ``download and upload speed`` desc, ``last active time`` desc
 ===  ================  =========  =============================
 
 
 Extra Columns on Extended Canvas
 --------------------------------
 
-The following extra columns are modified / added on the fully customizable `extended canvas <https://github.com/chros73/rtorrent-ps-ch/blob/master/docs/Manual.rst#built-in-columns-in-the-collapsed-display>`_, since in ``rTorrent-PS-CH v1.7.0-0.9.7`` all the columns are configurable (can be disabled, overridden or new ones added on-the-fly) except for "Name" and "Tracker Domain" columns.
+The following extra columns are modified / added on the fully customizable `extended canvas <https://github.com/chros73/rtorrent-ps-ch/blob/master/docs/Manual.rst#built-in-columns-in-the-collapsed-display>`_, since in ``rTorrent-PS-CH v1.7.0-0.9.7`` all the columns are configurable (can be disabled or new ones added on-the-fly) except for "Name" and "Tracker Domain" columns.
 
-==============  ====================================  ===========
- Column          Key                                  Description
-==============  ====================================  ===========
- ⊘              "200:1:⊘"                             Throttle (none = global, ∞ = NULL, ⊼ = slowup, ⊻ = tardyup throttle)
- ◎              "230:1:◎"                             Unsafe-data (none = safe data, ⊘ = unsafe data, ⊗ = unsafe data with delqueue)
- ⊕              "250:1:⊕"                             Data directory (none = base path entry is missing, otherwise the first letter of the name of data directory)
-==============  ====================================  ===========
+.. |_| unicode:: 0xA0
+   :trim:
+
+.. table:: This is my table
+    :widths: 5 35 60
+
+==============  ================================================  ===========
+ Column          Key                                              Description
+==============  ================================================  ===========
+ ⟲ ⇅            "650:?5C73/5: |_| ⟲ |_| ⇅ |_|"                    ETA / last xfer time (*sacrificial*), only on: ``active``, ``incomplete``, ``last_xfer``, ``leeching``, ``seeding`` and ``started`` views
+ ◷ ↺            "805:?5C21/1C25/1C21/2C25/1: |_| ◷ |_| ↺ |_|"     Elapsed time (time the download took) (*sacrificial*), hidden by default, can be toggled with ``_`` key
+ ≣              "810:?4C9/3C21/1: |_| ≣ |_| |_| "                  Chunk Size (*sacrificial*), hidden by default, can be toggled with ``_`` key
+ ◷ ⤵            "812:?5C21/1C20/1C21/2C20/1: |_| ◷ |_| ⤵ |_|"     Downloaded time (*sacrificial*), only on: ``main`` view
+ ◷ ⤴            "816:?5C21/1C20/1C21/2C20/1: |_| ◷ |_| ⤴ |_|"     Loaded time (*sacrificial*), only on: ``deletable``, ``hashing`` and ``stopped`` views
+ ⟲ ↺⤴⤵          "820:?5C21/1C20/1C21/2C20/1:⟲ |_| ↺⤴⤵"            Last scrape time (*sacrificial*), only on: ``trackers`` view
+ Domain         "830:?14:Domain"                                    Domain (*sacrificial*), only on: ``trackers`` view
+ ⣿‰             "910:?2C94/2:⣿‰"                                    Progress (numeric) (*sacrificial*), only on: ``hashing``, ``incomplete`` and ``leeching`` views
+ ☯ ‰            "930:?5C93/5: |_| ☯ |_| ‰ |_|"                      Ratio (numeric) (*sacrificial*), only on: ``complete``, ``last_xfer``, ``ratio``, ``seeding``, ``stopped`` and ``uploadeddata`` views
+ ⊘              "951:1C72/1:⊘"                                    Throttle (none = global, ∞ = NULL, ⊼ = slowup, ⊻ = tardyup throttle)
+ ◎              "960:1C71/1:◎"                                    Unsafe-data (none = safe data, ⊘ = unsafe data, ⊗ = unsafe data with delqueue)
+ ⊕              "970:1:⊕"                                         Data directory (none = base path entry is missing, otherwise the first letter of the name of data directory)
+==============  ================================================  ===========
+
 
 
 Extra Keyboard shortcuts in rTorrent
