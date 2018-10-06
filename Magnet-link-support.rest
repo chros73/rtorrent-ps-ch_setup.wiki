@@ -1,4 +1,4 @@
-Limited magnet link support
+Magnet link support
 ===========================
 
 .. contents:: **Contents**
