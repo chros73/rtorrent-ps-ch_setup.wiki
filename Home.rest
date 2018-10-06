@@ -44,7 +44,7 @@ Features
 
 -  favouring one group of torrents over 2 other groups of them (`read more <Favoring-Group-Of-Torrents>`_)
 -  hash-checking dropped data (`read more <Hints-and-possible-issues#hash-checking-existing-data-for-seeding-purposes>`_)
--  limited magnet link support (`read more <Limited-magnet-link-support>`_)
+-  limited magnet link support (`read more <Magnet-link-support>`_)
 -  regularly updates scrape information for all torrents (`read more <Auto-Scraping>`_)
 -  extra columns on the fully customizable extended canvas (`read more <Additions#extra-columns-on-extended-canvas>`_)
 -  sending email reports automatically (`read more <Email-Reports,-Logs#logs>`_)
