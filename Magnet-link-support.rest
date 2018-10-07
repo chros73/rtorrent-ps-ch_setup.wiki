@@ -23,7 +23,7 @@ Solution
 
   * if ``cfg.magnet_link.queue`` is enabled (it is by default) then it queues magnet link downloads upon initial downloading to be able to use `Queue Manager <https://github.com/chros73/rtorrent-ps-ch_setup/wiki/Queue-Manager>`_ instead of start downloading it straight away
 
-* or alternatively `addMagnetLinksAria2.sh <https://github.com/chros73/rtorrent-ps-ch_setup/wiki/Additions#addmagnetlinksaria2-sh>`_ script if the above fails that will download and create proper torrent files from magnet URIs into one of the queue directories (categories) (one of the subdirs of ``.queue`` dir) optionally with the help of ncursed dialog for category selection
+* or alternatively `addMagnetLinksAria2.sh <https://github.com/chros73/rtorrent-ps-ch_setup/wiki/Additions#addmagnetlinksaria2-sh>`_ script (if the above fails) that will download and create proper torrent files from magnet URIs into one of the queue directories (categories) (one of the subdirs of ``.queue`` dir) optionally with the help of ncursed dialog for category selection
 
 
 Final note
