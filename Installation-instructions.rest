@@ -58,7 +58,7 @@ Install more packages we need:
 
 .. code-block::
 
-   apt-get install sudo coreutils ssmtp dnsutils iproute2 dialog
+   apt-get install sudo coreutils ssmtp dnsutils iproute2 dialog aria2
 
 * ``sudo`` is used during queue management
 * ``ssmtp`` is used for email reporting
