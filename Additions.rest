@@ -122,7 +122,7 @@ Determines whether to use inotify for loading/removing torrent (meta) files from
 
 cfg.magnet_link.queue
 ^^^^^^^^^^^
-Determines whether to queue a magnet link download upon initial downloading (to be able to use Queue Manager) instead of start downloading it straight away when `addMagnetLinksNative.sh <#addmagnetlinksnative-sh>`_ helper script is used.
+Determines whether to queue a magnet link download upon initial downloading (to be able to use Queue Manager) instead of start downloading it straight away when `addMagnetLinksNative.sh <Additions#addmagnetlinksnative-sh>`_ helper script is used.
 
 - values ``[0|1]``, ``1`` means resulted torrent (meta) files will be queued.
 
