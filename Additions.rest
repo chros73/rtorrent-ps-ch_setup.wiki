@@ -435,13 +435,21 @@ addMagnetLinksAria2.sh
 ^^^^^^^^^^^^^^^^
 Downloads and creates torrent files from magnet URIs into one of the queue directories of rTorrent. If 'category' parameter isn't given then a selection dialog is displayed. Requires: ``dialog`` and ``aria2`` commands.
 
-Usage: ``addMagnetLinksAria2.sh [category] "magnet:?xt=urn:btih:foo…" ["magnet:?xt=urn:btih:bar…", …]``
+Usage: 
+
+.. code-block:: sh
+
+   addMagnetLinksAria2.sh [category] "magnet:?xt=urn:btih:foo…" ["magnet:?xt=urn:btih:bar…", …]
 
 addMagnetLinksNative.sh
 ^^^^^^^^^^^^^^^^
 Creates magnet torrent files from magnet URIs into one of the watch directories of rTorrent. If 'category' parameter isn't given then a selection dialog is displayed. Requires: ``dialog`` command.
 
-Usage: ``addMagnetLinksNative.sh [category] "magnet:?xt=urn:btih:foo…" ["magnet:?xt=urn:btih:bar…", …]``
+Usage:
+
+.. code-block:: sh
+
+   addMagnetLinksNative.sh [category] "magnet:?xt=urn:btih:foo…" ["magnet:?xt=urn:btih:bar…", …]
 
 doBackup.sh
 ^^^^^^^^^^^
