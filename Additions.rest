@@ -120,11 +120,17 @@ Determines whether to use inotify for loading/removing torrent (meta) files from
 
 - values ``[0|1]``, ``1`` means inotify will be used
 
-cfg.external_dnscache.use
+cfg.inotify.use
 ^^^^^^^^^^^
-Determines whether to use external DNS cache instead of the built-in one of CURL.
+Determines whether to use inotify for loading/removing torrent (meta) files from watch directories.
 
-- values ``[0|1]``, ``1`` means external DNS cache will be used.
+- values ``[0|1]``, ``1`` means inotify will be used
+
+cfg.magnet_link.queue
+^^^^^^^^^^^
+Determines whether to queue a magnet link download upon initial downloading (to be able to use Queue Manager) instead of start downloading it straight away when `addMagnetLinksNative.sh <#addmagnetlinksnative-sh>`_ helper script is used.
+
+- values ``[0|1]``, ``1`` means resulted torrent (meta) files will be queued.
 
 cfg.interface.bind
 ^^^^^^^^^^^
