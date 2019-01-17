@@ -69,5 +69,5 @@ schedule2 = do_scheduled_scrape_once, 127, 60, ((d.multicall2, scheduled_scrape_
 ### Recommendation
 
 It's strongly advised to apply the following to your setup:
-- [reduce DNS timeout](https://github.com/rakshasa/rtorrent/wiki/Performance-Tuning#disable-built-in-dns-cache)
 - [name resolving enhancements](https://github.com/rakshasa/rtorrent/wiki/Performance-Tuning#name-resolving-enhancements)
+- [disable built-in DNS cache](https://github.com/rakshasa/rtorrent/wiki/Performance-Tuning#disable-built-in-dns-cache)
